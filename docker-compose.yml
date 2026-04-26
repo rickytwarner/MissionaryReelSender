@@ -1,0 +1,9 @@
+services:
+  reels-bot:
+    build: .
+    container_name: missionary-reels-bot
+    restart: unless-stopped
+    env_file: .env
+    mem_limit: 1g
+    # No volume mounts needed — videos are downloaded to a temp folder
+    # inside the container, emailed, then deleted.
